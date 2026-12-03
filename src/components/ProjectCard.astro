@@ -1,0 +1,22 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project; featured?: boolean; }
+const { project, featured = false } = Astro.props;
+---
+<article class:list={['project-card', { featured }]}>
+  <div class="project-copy">
+    <p class="eyebrow">{project.category}<span class="project-type">Independent project</span></p>
+    <h3><a href={`/work/${project.slug}/`}>{project.name}</a></h3>
+    <p class="project-question">{project.question}</p>
+    <p>{project.summary}</p>
+    <ul class="tags" aria-label="Technologies">{project.tags.map(tag => <li>{tag}</li>)}</ul>
+    <a class="text-link" href={`/work/${project.slug}/`} aria-label={`Read ${project.name} case study`}>Read case study <span aria-hidden="true">+</span></a>
+  </div>
+  {featured ? <div class="benchmark-preview">
+    <div class="preview-head"><span>EXAM v0.2</span><span>24 NOV 2026</span></div>
+    <p class="preview-title">Confidence, checked.</p>
+    <div class="benchmark-bars"><div><span>Core defects</span><strong>11 / 12</strong><div class="bar"><span style="width:91.67%"></span></div></div><div><span>Deep defects</span><strong>4 / 8</strong><div class="bar"><span style="width:50%"></span></div></div></div>
+    <div class="benchmark-footer"><div><strong>75%</strong><span>Recall</span></div><div><strong>100%</strong><span>Precision</span></div><div><strong>$0.43</strong><span>Est. cost</span></div></div>
+    <p class="preview-note">One Sonnet run. A small sample, with a replayable scorecard.</p>
+  </div> : <div class="project-evidence"><strong>{project.evidence}</strong><span>{project.evidenceLabel}</span></div>}
+</article>

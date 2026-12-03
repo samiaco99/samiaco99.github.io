@@ -1,0 +1,10 @@
+import { readFile, copyFile, cp, access } from 'node:fs/promises';
+const summary = JSON.parse(await readFile('artifacts/qa-results.json', 'utf8'));
+if (summary.status !== 'passed' || summary.errors || !summary.total) throw new Error('Only a successful, complete run can be packaged for deployment');
+if (process.env.GITHUB_ACTIONS === 'true' && (summary.source !== 'ci' || summary.commit !== process.env.GITHUB_SHA)) throw new Error('Metrics must describe the tested CI commit');
+if (!['chromium', 'firefox', 'webkit'].every(browser => summary.browsers.includes(browser))) throw new Error('All three browser engines must pass');
+if (!summary.projects.includes('mobile-safari')) throw new Error('Mobile coverage is required');
+await access('playwright-report/index.html');
+await copyFile('artifacts/qa-results.json', 'dist/qa-results.json');
+await cp('playwright-report', 'dist/qa-report', { recursive: true });
+console.log('Packaged real execution metrics and matching HTML report into the tested build.');

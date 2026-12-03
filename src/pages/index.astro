@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import QaLab from '../components/QaLab.astro';
+import { profile, certifications, experience, expertise, philosophy } from '../data/profile';
+import { projects } from '../data/projects';
+---
+<Layout>
+  <section class="hero container" aria-labelledby="intro-title" id="introduction">
+    <div class="hero-topline"><p class="eyebrow"><span class="section-number">01</span>Notes on software quality</p><p class="location">Based in Malta · Working across borders</p></div>
+    <div class="hero-grid">
+      <div class="hero-copy"><p class="role-label">QA Engineer <span> / </span> ISTQB Certified</p><h1 id="intro-title">Samuele Iacono<span class="accent">.</span></h1><h2 class="hero-statement">A curious mind.<br /><em>A critical eye.</em></h2><p class="hero-description">I test how software behaves, build automation people can trust, and ask what a passing test really tells us.</p><div class="hero-actions"><a class="button primary" href="#work">Explore my work</a><a class="button secondary" href={profile.linkedin}>Find me on LinkedIn</a></div></div>
+      <aside class="field-note" aria-label="My approach to quality">
+        <div class="note-top"><span class="eyebrow">From my notebook</span><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 4h16v20H6zM10 4v20M13 10h6M13 14h6M13 18h4"/></svg></div>
+        <p class="note-heading">A green check is<br />the start of a question.</p>
+        <div class="evidence-diagram"><div><span class="diagram-symbol">?</span><p><strong>Expected</strong><span>What should happen?</span></p></div><div><span class="diagram-symbol">≠</span><p><strong>Observed</strong><span>What actually happened?</span></p></div><div><span class="diagram-symbol">✓</span><p><strong>Understood</strong><span>What does the evidence tell us?</span></p></div></div>
+        <div class="note-bottom"><span>Testing the assumptions,<br />as well as the software.</span><span class="handwritten" aria-hidden="true">si.</span></div>
+      </aside>
+    </div>
+    <div class="hero-facts"><div><strong>6 years</strong><span>in software quality</span></div><div><strong>Manual to automation</strong><span>a career built through practice</span></div><div><strong>2 ISTQB certifications</strong><span>and still learning</span></div><a href={profile.github}>GitHub <span aria-hidden="true">/ samiaco99</span></a></div>
+  </section>
+
+  <section class="section container about-section" id="about">
+    <SectionHeading number="02" label="A little context" title="Quality starts with understanding." />
+    <div class="about-grid"><p class="large-copy">I started by testing what people could see. Over time, I became just as interested in what happens underneath.</p><div class="prose"><p>Over six years, my work has grown from manual regression on e-commerce products to automation for mobile, fintech and blockchain applications. Today I work as a QA Engineer at Chiliz in Malta.</p><p>I care about the whole path: understanding a feature, identifying its risks, designing useful checks, and making sure those checks actually run when they matter.</p><p>My independent projects are a place to investigate questions I cannot answer with a tool alone. Lately, that includes a practical one: how do we know when an AI testing agent is right?</p><a class="text-link" href="#experience">Follow my professional journey <span aria-hidden="true">+</span></a></div></div>
+  </section>
+
+  <section class="section soft-section" id="expertise"><div class="container">
+    <SectionHeading number="03" label="Areas of practice" title="Different layers. The same attention to detail." />
+    <div class="expertise-grid">{expertise.map(item => <article class="expertise-card"><p class="scope">{item.scope}</p><h3>{item.title}</h3><p>{item.description}</p><ul>{item.skills.map(skill => <li>{skill}</li>)}</ul></article>)}</div>
+  </div></section>
+
+  <section class="section container" id="certifications">
+    <SectionHeading number="04" label="Certifications & learning" title="A foundation to build on." intro="Formal study gives structure to practical experience. Curiosity keeps it moving." />
+    <div class="cert-grid">{certifications.map(cert => <article class:list={['cert-card', { studying: !cert.verification }]}><div class="cert-top"><span class="cert-mark" aria-hidden="true">{cert.verification ? '✓' : '+'}</span><span class="scope">{cert.status}</span></div><p class="cert-code">{cert.code}</p><h3>{cert.title}</h3><p class="cert-level">{cert.level}</p><div class="cert-bottom"><span>{cert.year}</span>{cert.verification ? <a href={cert.verification} aria-label={`Verify ${cert.code} certification`}>Verify credential</a> : <span>Not yet certified</span>}</div>{cert.verification && <p class="credential-id">{cert.code === 'CTFL' ? '25-CTFL 4-267349-12' : '26-CTAL-TAE v2-277272-12'}</p>}</article>)}</div>
+    <div class="education"><span class="eyebrow">Education</span><p><strong>Diploma in Accounting and IT</strong><span>Istituto Martino Bassi · 2014–2019</span></p></div>
+  </section>
+
+  <section class="section container" id="experience">
+    <SectionHeading number="05" label="Professional experience" title="From finding issues to improving how we test." />
+    <div class="timeline">{experience.map(job => <article class="timeline-entry"><div class="timeline-date"><span>{job.years}</span><p>{job.location}</p></div><div class="timeline-content"><p class="eyebrow">{job.company}</p><h3>{job.role}</h3><p class="job-intro">{job.intro}</p><ul>{job.details.map(detail => <li>{detail}</li>)}</ul></div></article>)}</div>
+  </section>
+
+  <section class="section work-section" id="work"><div class="container">
+    <div class="section-with-aside"><SectionHeading number="06" label="Selected engineering work" title="Questions turned into projects." intro="Independent work, with the reasoning, evidence and limitations left in." /><a class="text-link" href={profile.github}>All repositories <span aria-hidden="true">+</span></a></div>
+    <div class="project-grid">{projects.map((project, index) => <ProjectCard project={project} featured={index === 0} />)}</div>
+  </div></section>
+
+  <section class="section container" id="qa-lab">
+    <SectionHeading number="07" label="Interactive QA Lab" title="The evidence behind this website." intro="The portfolio has a test suite of its own. Inspect the published run, browse the checks, and follow the result back to its source." />
+    <QaLab />
+    <div class="lab-footnotes"><p><strong>What gets checked</strong>Navigation, case studies, links, responsive layouts, themes, CV download and automated accessibility.</p><p><strong>What a green run means</strong>These checks passed for the recorded commit. It is not proof that every possible interaction is correct or a complete accessibility audit.</p></div>
+  </section>
+
+  <section class="section soft-section" id="approach"><div class="container">
+    <SectionHeading number="08" label="My approach" title="Useful questions before useful tests." />
+    <div class="philosophy-grid">{philosophy.map(([title, detail], index) => <article><span class="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{detail}</p></article>)}</div>
+  </div></section>
+
+  <section class="section container beyond-section" id="beyond">
+    <SectionHeading number="09" label="Beyond QA" title="A few other things that keep me curious." />
+    <div class="beyond-grid"><div class="piano-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="prose"><p>Outside work, I play and study piano, read about philosophy and psychology, and spend time with games and emerging technology.</p><p>Those interests meet in <strong>Rogue Piano</strong>, a personal indie game I’m developing. It is a private project for now: a place to explore music, game design and the satisfaction of making something work.</p></div></div>
+  </section>
+
+  <section class="contact-section" id="contact"><div class="container"><p class="eyebrow"><span class="section-number">10</span>Start a conversation</p><div class="contact-grid"><h2>Good software.<br /><em>Thoughtful teams.</em></h2><div><p>I’m interested in QA Engineer, QA Automation Engineer and Senior QA opportunities with teams that value quality, automation and thoughtful experimentation.</p><p>SaaS, fintech, iGaming or Web3 — the product changes. The care behind the testing stays.</p><a class="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a><div class="contact-links"><a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a><a href={profile.cv} download>Download public CV</a></div></div></div></div></section>
+</Layout>

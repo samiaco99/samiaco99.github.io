@@ -1,0 +1,21 @@
+---
+import { profile } from '../data/profile';
+---
+<div class="qa-dashboard" data-qa-dashboard>
+  <div class="qa-topline"><div><span class="eyebrow">Portfolio quality report</span><p class="qa-status" data-qa-status role="status">No published run yet</p></div><span class="qa-source" data-qa-source>Awaiting execution evidence</span></div>
+  <p class="qa-explanation">This is a snapshot from a real Playwright run. Tests run in GitHub Actions; this page lets you inspect the results.</p>
+  <dl class="qa-metrics"><div><dt>Test executions</dt><dd data-metric="total">—</dd></div><div><dt>Pass rate</dt><dd data-metric="passRate">—</dd></div><div><dt>Browser engines</dt><dd data-metric="browsers">—</dd></div><div><dt>Run duration</dt><dd data-metric="duration">—</dd></div></dl>
+  <div class="qa-details"><p><span>Last successful execution</span><strong data-qa-success>Not available</strong></p><p><span>Source commit</span><a data-qa-commit hidden></a><strong data-qa-commit-empty>Not available</strong></p><p><span>CI at publication</span><strong data-qa-ci>Not available</strong></p></div>
+  <div class="qa-explorer" hidden>
+    <div class="qa-filter"><label for="qa-browser">Inspect results</label><select id="qa-browser"><option value="all">All browser projects</option></select><p data-qa-count aria-live="polite"></p></div>
+    <div class="qa-test-list" tabindex="0" role="region" aria-label="Recorded test results"><ul data-qa-tests></ul></div>
+    <p class="qa-accounting" data-qa-accounting></p>
+  </div>
+  <p class="qa-message" data-qa-message>Results appear after the first published execution. No test counts or pass rates are assumed.</p>
+  <div class="qa-links"><a href={`${profile.repository}/tree/main/tests`}>Explore the test suite</a><a href={`${profile.repository}/actions/workflows/quality.yml`}>View current CI</a><a data-qa-run hidden>Open recorded CI run</a><a data-qa-report hidden>Open this run’s report</a><a href="/qa-results.json" data-qa-json hidden>Download results JSON</a></div>
+  <noscript><p class="qa-message">JavaScript is disabled. Read the <a href="/qa-results.json">published results JSON</a> or visit the linked GitHub Actions workflow.</p></noscript>
+</div>
+<script>
+  import { initQaLab } from '../scripts/qa-lab';
+  initQaLab();
+</script>

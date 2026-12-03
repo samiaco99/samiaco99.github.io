@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+interface Props { title?: string; description?: string; noindex?: boolean; }
+const { title = 'Samuele Iacono — QA Engineer · ISTQB Certified', description = 'Six years in software quality. Notes on test automation, reliable AI findings and the engineering decisions behind the tests. Based in Malta.', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [['About', '/#about'], ['Experience', '/#experience'], ['Work', '/#work'], ['QA Lab', '/#qa-lab'], ['Contact', '/#contact']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6f7f9" />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://samiaco99.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Samuele Iacono — QA Engineer. A curious mind. A critical eye." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch { document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" tabindex="0">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Samuele Iacono home"><span class="monogram" aria-hidden="true">si.</span><span>Samuele Iacono<span class="brand-sub">QA ENGINEER</span></span></a>
+        <nav class="desktop-nav" aria-label="Main navigation">{links.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme" hidden>
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+          </button>
+          <a class="header-cv" href={profile.cv} download>Download CV</a>
+          <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">{links.map(([label, href]) => <a href={href}>{label}</a>)}<a href="/#certifications">Certifications</a><a href={profile.cv} download>Download CV</a></nav></details>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer container">
+      <a class="brand" href="/"><span class="monogram small" aria-hidden="true">si.</span><span>Samuele Iacono</span></a>
+      <p>Made with care. Checked with Playwright.</p>
+      <div><a href="/#qa-lab">Quality evidence</a><span>© 2026</span></div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      const update = () => {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        toggle?.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#141923' : '#f6f7f9');
+      };
+      if (toggle) {
+        toggle.hidden = false;
+        update();
+        toggle.addEventListener('click', () => {
+          const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          try { localStorage.setItem('theme', theme); } catch { /* Theme still works without storage. */ }
+          update();
+        });
+      }
+      systemTheme.addEventListener('change', () => {
+        let saved: string | null = null;
+        try { saved = localStorage.getItem('theme'); } catch { /* Use system preference. */ }
+        if (!saved) { document.documentElement.dataset.theme = systemTheme.matches ? 'dark' : 'light'; update(); }
+      });
+      document.querySelectorAll('.mobile-menu a').forEach(link => link.addEventListener('click', () => {
+        document.querySelector('.mobile-menu')?.removeAttribute('open');
+      }));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu[open]');
+          menu?.removeAttribute('open');
+          menu?.querySelector('summary')?.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

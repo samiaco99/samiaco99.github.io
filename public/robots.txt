@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /qa-report/
+Sitemap: https://samiaco99.github.io/sitemap.xml

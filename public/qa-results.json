@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "status": "unavailable",
+  "source": null,
+  "message": "No published execution yet. Metrics will be generated from the Playwright JSON report."
+}

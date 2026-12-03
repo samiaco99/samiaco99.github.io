@@ -1,0 +1,50 @@
+import { chromium, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { resolve, extname, sep } from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
+const data = JSON.parse(await readFile('dist/qa-results.json', 'utf8'));
+// Test the packaged data after the suite without modifying or overwriting its report.
+const port = 4322;
+const root = resolve('dist');
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
+// Serve the packaged directory directly, independently of Astro's single-preview lock.
+const server = createServer(async (request, response) => {
+  try {
+    let path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    if (path.endsWith('/')) path += 'index.html';
+    const file = resolve(root, '.' + path);
+    if (!file.startsWith(root + sep)) { response.writeHead(403).end(); return; }
+    const body = await readFile(file);
+    response.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' }).end(body);
+  } catch { response.writeHead(404).end('Not found'); }
+});
+let browser;
+try {
+  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', resolve); });
+  browser = await chromium.launch();
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto(`http://127.0.0.1:${port}`);
+  await expect(page.locator('[data-metric="total"]')).toHaveText(String(data.total));
+  await expect(page.locator('[data-metric="passRate"]')).toHaveText(`${data.passRate}%`);
+  await expect(page.locator('[data-qa-tests] li')).toHaveCount(data.total);
+  for (const project of data.projects) {
+    await page.selectOption('#qa-browser', project);
+    await expect(page.locator('[data-qa-tests] li')).toHaveCount(data.tests.filter(test => test.project === project).length);
+  }
+  await page.selectOption('#qa-browser', 'all');
+  await expect(page.locator('[data-qa-tests] li')).toHaveCount(data.total);
+  for (const theme of ['light', 'dark']) {
+    if (theme === 'dark') await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+    const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(scan.violations).toEqual([]);
+  }
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+  const report = await page.request.get(`http://127.0.0.1:${port}/qa-report/index.html`);
+  expect(report.status()).toBe(200);
+  console.log(`Verified dashboard totals, all project filters, report, themes, accessibility and responsive layout against ${data.total} real test executions.`);
+} finally { await browser?.close(); server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
