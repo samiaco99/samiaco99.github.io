@@ -7,7 +7,7 @@ const data = JSON.parse(await readFile('dist/qa-results.json', 'utf8'));
 // Test the packaged data after the suite without modifying or overwriting its report.
 const port = 4322;
 const root = resolve('dist');
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
 // Serve the packaged directory directly, independently of Astro's single-preview lock.
 const server = createServer(async (request, response) => {
   try {

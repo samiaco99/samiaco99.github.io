@@ -5,18 +5,18 @@ import ProjectCard from '../components/ProjectCard.astro';
 import QaLab from '../components/QaLab.astro';
 import { profile, certifications, experience, expertise, philosophy } from '../data/profile';
 import { projects } from '../data/projects';
+import { Image } from 'astro:assets';
+import portrait from '../assets/samuele-iacono.jpg';
 ---
 <Layout>
   <section class="hero container" aria-labelledby="intro-title" id="introduction">
     <div class="hero-topline"><p class="eyebrow"><span class="section-number">01</span>Notes on software quality</p><p class="location">Based in Malta · Working across borders</p></div>
     <div class="hero-grid">
       <div class="hero-copy"><p class="role-label">QA Engineer <span> / </span> ISTQB Certified</p><h1 id="intro-title">Samuele Iacono<span class="accent">.</span></h1><h2 class="hero-statement">A curious mind.<br /><em>A critical eye.</em></h2><p class="hero-description">I test how software behaves, build automation people can trust, and ask what a passing test really tells us.</p><div class="hero-actions"><a class="button primary" href="#work">Explore my work</a><a class="button secondary" href={profile.linkedin}>Find me on LinkedIn</a></div></div>
-      <aside class="field-note" aria-label="My approach to quality">
-        <div class="note-top"><span class="eyebrow">From my notebook</span><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 4h16v20H6zM10 4v20M13 10h6M13 14h6M13 18h4"/></svg></div>
-        <p class="note-heading">A green check is<br />the start of a question.</p>
-        <div class="evidence-diagram"><div><span class="diagram-symbol">?</span><p><strong>Expected</strong><span>What should happen?</span></p></div><div><span class="diagram-symbol">≠</span><p><strong>Observed</strong><span>What actually happened?</span></p></div><div><span class="diagram-symbol">✓</span><p><strong>Understood</strong><span>What does the evidence tell us?</span></p></div></div>
-        <div class="note-bottom"><span>Testing the assumptions,<br />as well as the software.</span><span class="handwritten" aria-hidden="true">si.</span></div>
-      </aside>
+      <figure class="hero-portrait">
+        <div class="portrait-frame"><Image src={portrait} alt="Samuele Iacono" widths={[400, 640, 900]} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1100px) 40vw, 440px" width={900} height={1200} format="webp" loading="eager" fetchpriority="high" /></div>
+        <figcaption><span>Samuele, based in Malta</span><span class="portrait-signature" aria-hidden="true">si.</span></figcaption>
+      </figure>
     </div>
     <div class="hero-facts"><div><strong>6 years</strong><span>in software quality</span></div><div><strong>Manual to automation</strong><span>a career built through practice</span></div><div><strong>2 ISTQB certifications</strong><span>and still learning</span></div><a href={profile.github}>GitHub <span aria-hidden="true">/ samiaco99</span></a></div>
   </section>

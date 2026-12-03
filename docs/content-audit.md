@@ -15,7 +15,7 @@ No conflicting employer names, employment years, education dates or completed qu
 | GenAI qualification | User says currently studying; not present in the CV. Label it ongoing, not completed. The brief's v1.1 is not independently verified, so the public label does not claim a syllabus version. |
 | Verification links | Initially missing. User supplied two SkillsClub URLs; both were opened and matched to Samuele Iacono. Details below. |
 | TAE naming | Credential page heading says “Test Automation Engineer”; its description, the CV and the user's brief say “Test Automation Engineering”. The card uses Engineering and links to the original verification page. Same CTAL-TAE v2.0 credential. |
-| Portrait | No portrait supplied. Use an original typographic identity and testing diagram; do not fabricate a likeness. |
+| Portrait | Initially absent. User subsequently supplied their CV photo and requested design improvements. The hero now uses that photograph with responsive WebP output; no generated likeness or retouching. |
 | Personal interests | Piano, philosophy, psychology and private Rogue Piano development come from the user's context. No source code, screenshots or public release are claimed. |
 | Industry scope | Professional e-commerce, fintech and blockchain experience comes from the CV. iGaming is explicitly an independent domain study, not invented employment. |
 
@@ -43,3 +43,7 @@ The portfolio's own test evidence is generated independently of these repository
 Before implementation the structure was set as: introduction, about, expertise, certifications/education, professional timeline, selected work, QA Lab, approach, personal interests and contact. Five dedicated case-study pages carry the longer technical discussion. Recruiters can scan the homepage; technical reviewers can follow each decision to its source.
 
 The design uses a cool neutral background, blue accent, readable self-hosted sans-serif text and serif display headings. Section numbering follows the user's brief. The reference site's source, biography, identity and illustrations were not copied. The personal section is intentionally small.
+
+## Portrait design update
+
+The user's supplied portrait replaces the opening notebook illustration. Project studies use wider editorial rows with concise architecture summaries, while the benchmark retains its featured evidence panel. The user would like to include their Bach Prelude in C major performance once they provide the file or URL. No player or performance link is published until that asset is supplied; the planned placement is in Beyond QA, with visitor-controlled playback and no autoplay.

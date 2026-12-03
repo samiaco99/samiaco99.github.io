@@ -18,5 +18,5 @@ const { project, featured = false } = Astro.props;
     <div class="benchmark-bars"><div><span>Core defects</span><strong>11 / 12</strong><div class="bar"><span style="width:91.67%"></span></div></div><div><span>Deep defects</span><strong>4 / 8</strong><div class="bar"><span style="width:50%"></span></div></div></div>
     <div class="benchmark-footer"><div><strong>75%</strong><span>Recall</span></div><div><strong>100%</strong><span>Precision</span></div><div><strong>$0.43</strong><span>Est. cost</span></div></div>
     <p class="preview-note">One Sonnet run. A small sample, with a replayable scorecard.</p>
-  </div> : <div class="project-evidence"><strong>{project.evidence}</strong><span>{project.evidenceLabel}</span></div>}
+  </div> : <div class="project-evidence"><span class="eyebrow">Inside the study</span><strong>{project.evidence}</strong><span>{project.evidenceLabel}</span><div class="project-path" aria-label="Architecture overview">{project.diagram.slice(0, 3).map(step => <span>{step}</span>)}</div></div>}
 </article>

@@ -74,6 +74,8 @@ In **Settings → Pages → Build and deployment**, select **GitHub Actions**. T
 
 Manrope and Instrument Serif are self-hosted through Fontsource. The site has no analytics, contact backend, external font requests or visitor accounts. Theme preference is the only persistent browser state. The contact links use email, LinkedIn and GitHub directly.
 
+The hero portrait is the supplied CV photograph, stored in `src/assets/samuele-iacono.jpg`. Astro generates responsive WebP variants at build time. Its intrinsic dimensions reserve layout space, and the hero image loads eagerly. The crop is controlled in CSS for desktop and mobile; the photograph is not retouched. A piano performance will be added to Beyond QA only after its file or URL is supplied, using visitor-controlled playback.
+
 The public CV excludes the original CV's phone number and internal company metrics, as requested. To regenerate after an intentional content edit: build, start `npm run preview`, then run `npm run cv:generate`, and build again to copy the PDF. The original attachment is not tracked. Generate the 1200×630 social image with `node scripts/generate-social-image.mjs`.
 
 ## Design and editorial direction
