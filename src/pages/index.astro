@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import QaLab from '../components/QaLab.astro';
+import PianoPlayer from '../components/PianoPlayer.astro';
 import { profile, certifications, experience, expertise, philosophy } from '../data/profile';
 import { projects } from '../data/projects';
 import { Image } from 'astro:assets';
@@ -63,11 +64,7 @@ import portrait from '../assets/samuele-iacono.jpg';
     <SectionHeading number="09" label="Beyond QA" title="A different kind of practice." />
     <div class="beyond-grid">
       <figure class="piano-recording">
-        <video controls playsinline preload="none" width="576" height="1024" poster="/media/bach-prelude-poster.webp" aria-label="Samuele plays Bach’s Prelude in C major" aria-describedby="recording-description">
-          <source src="/media/bach-prelude-c-major.mp4" type="video/mp4" />
-          <track kind="captions" src="/media/bach-prelude-c-major.vtt" srclang="en" label="Music description" />
-          <p>Your browser does not support video playback. <a href="/media/bach-prelude-c-major.mp4">Open the Bach recording</a>.</p>
-        </video>
+        <PianoPlayer />
         <figcaption><span>A moment at the piano</span><span>02:19</span></figcaption>
       </figure>
       <div class="personal-notes">

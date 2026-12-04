@@ -59,3 +59,7 @@ The user selected Trace & Evidence with Counterpoint's personal, expressive elem
 The first-person About narrative is drawn from the existing CV-backed timeline and the already reviewed Agentic QA Bench case study (including the valid authentication redirect reported as a defect). No new employer metrics, employment claims or unverified personal anecdotes were introduced. The Bach recording remains in the understated personal section.
 
 The QA matrix groups the portfolio's actual test records by bracketed area and browser project. It exposes recorded outcomes and duration, keeps all outcome classes distinct, and rejects inconsistent data. All local evidence stays labelled local and remains in ignored build/report directories. The committed placeholder and CI deployment gates remain intact. Navigation position markers describe reading position, not quality status.
+
+## Publication compatibility check
+
+Publication was authorized on 4 December 2026. The first CI run stopped because Linux WebKit requested the media before interaction despite `preload="none"`. Since preload is a browser hint, `PianoPlayer.astro` now withholds the media source until the visitor activates Play, then hands playback to native controls. The original no-request assertion is preserved, keyboard activation is verified, and a native video fallback remains available without JavaScript. No failed run is packaged or published.

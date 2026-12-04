@@ -1,0 +1,40 @@
+<div class="piano-player" data-piano-player hidden>
+  <video playsinline preload="none" width="576" height="1024" poster="/media/bach-prelude-poster.webp" aria-label="Samuele plays Bach’s Prelude in C major" aria-describedby="recording-description">
+    <source data-src="/media/bach-prelude-c-major.mp4" type="video/mp4" />
+    <track kind="captions" src="/media/bach-prelude-c-major.vtt" srclang="en" label="Music description" />
+  </video>
+  <button class="piano-play" type="button" aria-label="Play Bach’s Prelude in C major"><span aria-hidden="true">▶</span> Play recording <span>02:19</span></button>
+</div>
+<noscript>
+  <video data-piano-fallback controls playsinline preload="none" width="576" height="1024" poster="/media/bach-prelude-poster.webp" aria-label="Samuele plays Bach’s Prelude in C major" aria-describedby="recording-description">
+    <source src="/media/bach-prelude-c-major.mp4" type="video/mp4" />
+    <track kind="captions" src="/media/bach-prelude-c-major.vtt" srclang="en" label="Music description" />
+    <p><a href="/media/bach-prelude-c-major.mp4">Open the Bach recording</a>.</p>
+  </video>
+</noscript>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-piano-player]').forEach(player => {
+    const video = player.querySelector('video');
+    const source = player.querySelector('source');
+    const button = player.querySelector('button');
+    if (!video || !source?.dataset.src || !button) return;
+    player.hidden = false;
+    // preload is a browser hint. Withhold the actual source until visitor intent.
+    button.addEventListener('click', () => {
+      source.src = source.dataset.src!;
+      video.controls = true;
+      button.hidden = true;
+      video.load();
+      video.focus();
+      void video.play().catch(() => {
+        // Native controls and the adjacent direct link remain available if playback is blocked.
+      });
+    }, { once: true });
+  });
+</script>
+<style>
+  .piano-player { position:relative; }
+  .piano-play { position:absolute; inset:auto 1rem 1rem; display:flex; align-items:center; justify-content:center; gap:.75rem; min-height:48px; border:1px solid var(--line); background:var(--surface); color:var(--text); padding:.75rem; font-size:.8rem; }
+  .piano-play>span:last-child { color:var(--muted); font-size:.7rem; }
+  .piano-play:hover { background:var(--plum-soft); }
+</style>

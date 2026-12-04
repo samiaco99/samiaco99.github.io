@@ -80,6 +80,8 @@ The public CV excludes the original CV's phone number and internal company metri
 
 ## Design and editorial direction
 
+`PianoPlayer.astro` attaches the recording source only after the visitor activates Play. This prevents eager fetching in browsers that override the preload hint. Native playback controls take over after activation, while a native video fallback supports visitors without JavaScript.
+
 The information architecture was inspired by Alice Paggi's portfolio. The selected Trace & Evidence direction adds a name-led serif hero, cobalt navigation and evidence accents, plum personal notes and alternating project compositions. Gianluigi Di Giacomo's portfolio informed the variation in scale and section contrast. All copy, layout implementation, identity and diagrams here are original. Manrope and Instrument Serif remain self-hosted.
 
 `src/styles/trace.css` contains the design layer over the shared base styles. `ProjectVisual.astro` explains a different testing idea for each project and is reused in its case study. Motion is limited to navigation, links and small diagram interactions, with reduced-motion support. Content is visible without animation or JavaScript.
