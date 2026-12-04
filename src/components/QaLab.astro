@@ -3,11 +3,14 @@ import { profile } from '../data/profile';
 ---
 <div class="qa-dashboard" data-qa-dashboard>
   <div class="qa-topline"><div><span class="eyebrow">Portfolio quality report</span><p class="qa-status" data-qa-status role="status">No published run yet</p></div><span class="qa-source" data-qa-source>Awaiting execution evidence</span></div>
-  <p class="qa-explanation">This is a snapshot from a real Playwright run. Tests run in GitHub Actions; this page lets you inspect the results.</p>
+  <p class="qa-explanation">Recorded evidence from Playwright. This page lets you inspect a completed run; it does not start tests in your browser.</p>
   <dl class="qa-metrics"><div><dt>Test executions</dt><dd data-metric="total">—</dd></div><div><dt>Pass rate</dt><dd data-metric="passRate">—</dd></div><div><dt>Browser engines</dt><dd data-metric="browsers">—</dd></div><div><dt>Run duration</dt><dd data-metric="duration">—</dd></div></dl>
   <div class="qa-details"><p><span>Last successful execution</span><strong data-qa-success>Not available</strong></p><p><span>Source commit</span><a data-qa-commit hidden></a><strong data-qa-commit-empty>Not available</strong></p><p><span>CI at publication</span><strong data-qa-ci>Not available</strong></p></div>
   <div class="qa-explorer" hidden>
-    <div class="qa-filter"><label for="qa-browser">Inspect results</label><select id="qa-browser"><option value="all">All browser projects</option></select><p data-qa-count aria-live="polite"></p></div>
+    <div class="matrix-heading"><h3>Follow an area across browsers.</h3><p>Select a cell to inspect its recorded checks.</p></div>
+    <div class="qa-matrix" data-qa-matrix tabindex="0" role="region" aria-label="Test areas by browser, scroll to explore all areas"></div>
+    <div class="qa-inspector" data-qa-inspector aria-live="polite"><span class="eyebrow">Execution detail</span><h3 data-qa-selected>Choose a test below.</h3><p data-qa-selected-context>Its outcome, browser and recorded duration will appear here.</p><p class="inspector-note">Execution time includes retry attempts. A flaky result remains flaky.</p></div>
+    <div class="qa-filter"><label for="qa-browser">Browser</label><select id="qa-browser"><option value="all">All browser projects</option></select><label for="qa-area">Area</label><select id="qa-area"><option value="all">All areas</option></select><button type="button" class="qa-reset">Show all</button><p data-qa-count aria-live="polite"></p></div>
     <div class="qa-test-list" tabindex="0" role="region" aria-label="Recorded test results"><ul data-qa-tests></ul></div>
     <p class="qa-accounting" data-qa-accounting></p>
   </div>

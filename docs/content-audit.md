@@ -42,8 +42,20 @@ The portfolio's own test evidence is generated independently of these repository
 
 Before implementation the structure was set as: introduction, about, expertise, certifications/education, professional timeline, selected work, QA Lab, approach, personal interests and contact. Five dedicated case-study pages carry the longer technical discussion. Recruiters can scan the homepage; technical reviewers can follow each decision to its source.
 
-The design uses a cool neutral background, blue accent, readable self-hosted sans-serif text and serif display headings. Section numbering follows the user's brief. The reference site's source, biography, identity and illustrations were not copied. The personal section is intentionally small.
+The design uses a warm paper background, blue accent, readable self-hosted sans-serif text and serif display headings. Section numbering follows the user's brief. The reference site's source, biography, identity and illustrations were not copied. The professional work remains central, with a personal recording in Beyond QA.
 
 ## Portrait design update
 
-The user's supplied portrait replaces the opening notebook illustration. Project studies use wider editorial rows with concise architecture summaries, while the benchmark retains its featured evidence panel. The user would like to include their Bach Prelude in C major performance once they provide the file or URL. No player or performance link is published until that asset is supplied; the planned placement is in Beyond QA, with visitor-controlled playback and no autoplay.
+The user's supplied portrait replaces the opening notebook illustration. Project studies use wider editorial rows with concise architecture summaries, while the benchmark retains its featured evidence panel.
+
+The user subsequently supplied `Downloads/bach.mp4` and requested a more personal design. The introduction now uses first-person copy, a large serif name, a printed-photo treatment and a link to Beyond QA. That section includes their performance of Bach's Prelude in C major alongside their stated interests and the private status of Rogue Piano.
+
+The supplied recording is approximately 139 seconds and has portrait orientation encoded as a rotation flag. The published derivative normalizes that orientation, strips metadata, compresses the video to H.264 and retains the original AAC audio without re-encoding. Its still preview is taken from the recording at 15 seconds. The native player has controls, inline playback, a music-description caption track and `preload="none"`; it does not autoplay. No recording date or public game release is invented.
+
+## Trace & Evidence design review
+
+The user selected Trace & Evidence with Counterpoint's personal, expressive elements after reviewing three proposals. Implementation is local for review; publication requires the user's subsequent instruction. The hero prioritizes the user's name, with cobalt evidence/navigation accents and plum personal accents. Custom project figures describe replay, automation layers, API contracts, exact settlement and semantic assertions. They retain source limitations and do not imply fresh execution of the project repositories.
+
+The first-person About narrative is drawn from the existing CV-backed timeline and the already reviewed Agentic QA Bench case study (including the valid authentication redirect reported as a defect). No new employer metrics, employment claims or unverified personal anecdotes were introduced. The Bach recording remains in the understated personal section.
+
+The QA matrix groups the portfolio's actual test records by bracketed area and browser project. It exposes recorded outcomes and duration, keeps all outcome classes distinct, and rejects inconsistent data. All local evidence stays labelled local and remains in ignored build/report directories. The committed placeholder and CI deployment gates remain intact. Navigation position markers describe reading position, not quality status.

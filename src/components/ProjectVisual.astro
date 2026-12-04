@@ -1,0 +1,39 @@
+---
+interface Props { slug: string; }
+const { slug } = Astro.props;
+---
+<figure class={`project-visual visual-${slug}`}>
+  {slug === 'agentic-qa-bench' && <>
+    <figcaption><span>01 / Differential replay</span><span>EXAM v0.2</span></figcaption>
+    <div class="replay-start">One reported finding</div>
+    <div class="replay-branches"><div><span class="branch-label">Replay A</span><strong>Clean build</strong><span>Expected behaviour</span></div><div><span class="branch-label">Replay B</span><strong>Faulty build</strong><span>Seeded defect</span></div></div>
+    <div class="replay-join"><span>Compare the behaviour</span><strong>Evidence, not plausibility.</strong></div>
+    <div class="visual-score"><div><strong>15/20</strong><span>defects found</span></div><div><strong>15/15</strong><span>findings valid</span></div></div>
+    <p class="visual-note">One Sonnet run · 24 Nov 2026.<br />A small sample, not a model ranking.</p>
+  </>}
+  {slug === 'playwright-architecture' && <>
+    <figcaption><span>02 / Visible preconditions</span><span>Architecture</span></figcaption>
+    <div class="architecture-stack"><div><span>01</span><strong>Test intent</strong><small>What should happen?</small></div><div><span>02</span><strong>Explicit fixtures</strong><small>What must already be true?</small></div><div><span>03</span><strong>Typed page objects</strong><small>How do we interact?</small></div></div>
+    <div class="engine-labels"><span>Chromium</span><span>Firefox</span><span>WebKit</span></div>
+    <p class="visual-note">Three engines configured for regression.<br />Configuration is not execution evidence.</p>
+  </>}
+  {slug === 'contract-driven-api' && <>
+    <figcaption><span>03 / One source of truth</span><span>API boundary</span></figcaption>
+    <div class="contract-root"><span>TypeBox</span><strong>One contract.</strong></div>
+    <div class="contract-outputs"><span>Runtime<br />validation</span><span>TypeScript<br />types</span><span>OpenAPI<br />schema</span></div>
+    <div class="persistence-route"><span>HTTP request</span><span aria-hidden="true">↓</span><span>Service + repository</span><span aria-hidden="true">↓</span><strong>Memory / SQLite</strong></div>
+    <p class="visual-note">Follow the same contract through the HTTP boundary and into stored state.</p>
+  </>}
+  {slug === 'igaming-quality' && <>
+    <figcaption><span>04 / Financial accuracy</span><span>Domain model</span></figcaption>
+    <p class="money-statement">Every fraction<br /><em>counts.</em></p>
+    <div class="money-rule"><span>Exact rational arithmetic</span><strong>Round once.<br />At settlement.</strong></div>
+    <div class="requirement-chain"><span>Requirement</span><span>Property</span><span>Evidence</span></div>
+    <p class="visual-note">Odds, placement and settlement.<br />The wider iGaming platform remains planned.</p>
+  </>}
+  {slug === 'api-automation' && <>
+    <figcaption><span>05 / Beyond the status code</span><span>Assertions</span></figcaption>
+    <div class="assertion-layers"><div><span>01</span><strong>Status</strong><p>Did the request succeed?</p></div><div><span>02</span><strong>Shape</strong><p>Does the response fit the contract?</p></div><div><span>03</span><strong>Meaning</strong><p>Do the values make sense together?</p></div></div>
+    <p class="visual-note">DummyJSON simulates CRUD responses.<br />These checks do not prove persistence.</p>
+  </>}
+</figure>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
 import { projects, sourceUrl } from '../../data/projects';
 export function getStaticPaths() { return projects.map(project => ({ params: { slug: project.slug }, props: { project } })); }
 const { project } = Astro.props;
@@ -10,6 +11,7 @@ const next = projects[(projects.findIndex(p => p.slug === project.slug) + 1) % p
     <a class="back-link" href="/#work">Back to selected work</a>
     <header class="case-header"><p class="eyebrow">Independent project <span>/</span> {project.category}</p><h1>{project.name}</h1><p class="case-question">{project.question}</p><p class="case-summary">{project.summary}</p><ul class="tags">{project.tags.map(tag => <li>{tag}</li>)}</ul><div class="case-actions"><a class="button primary" href={`https://github.com/samiaco99/${project.repo}`}>Explore repository</a><a class="button secondary" href={sourceUrl(project)}>Inspect source evidence</a></div></header>
     <div class="case-layout"><aside class="case-sidebar"><p class="eyebrow">In this study</p><nav aria-label="Case study contents">{project.sections.map((section, index) => <a href={`#section-${index}`}>{section.title}</a>)}</nav><div class="source-note"><p>Source reviewed</p><time datetime="2026-12-03">3 December 2026</time><a href={`https://github.com/samiaco99/${project.repo}/tree/${project.commit}`}>Commit {project.commit.slice(0, 7)}</a><p>Independent project.<br />No employer code or data.</p></div></aside><div class="case-body">
+      <ProjectVisual slug={project.slug} />
       <figure class="architecture-figure"><figcaption>How the parts fit together</figcaption><ol>{project.diagram.map(step => <li>{step}</li>)}</ol></figure>
       {project.sections.map((section, index) => <section id={`section-${index}`}><h2>{section.title}</h2>{section.paragraphs.map(p => <p>{p}</p>)}{index === 4 && <a class="text-link" href={sourceUrl(project)}>Read the supporting evidence <span aria-hidden="true">+</span></a>}</section>)}
       <div class="case-end"><p>Evidence is tied to the reviewed revision. The repository may have changed since then.</p><a href={`https://github.com/samiaco99/${project.repo}/actions`}>View current repository CI</a></div>

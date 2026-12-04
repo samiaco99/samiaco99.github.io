@@ -7,7 +7,7 @@ const data = JSON.parse(await readFile('dist/qa-results.json', 'utf8'));
 // Test the packaged data after the suite without modifying or overwriting its report.
 const port = 4322;
 const root = resolve('dist');
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.mp4': 'video/mp4', '.vtt': 'text/vtt' };
 // Serve the packaged directory directly, independently of Astro's single-preview lock.
 const server = createServer(async (request, response) => {
   try {
@@ -34,6 +34,17 @@ try {
     await expect(page.locator('[data-qa-tests] li')).toHaveCount(data.tests.filter(test => test.project === project).length);
   }
   await page.selectOption('#qa-browser', 'all');
+  await expect(page.locator('[data-qa-tests] li')).toHaveCount(data.total);
+  const firstCell = page.locator('.matrix-cell:not([disabled])').first();
+  const area = await firstCell.getAttribute('data-area');
+  const project = await firstCell.getAttribute('data-project');
+  const matching = data.tests.filter(test => (test.title.match(/^\[([^\]]+)\]/)?.[1] ?? 'Other') === area && test.project === project);
+  await firstCell.click();
+  await expect(page.locator('[data-qa-tests] li')).toHaveCount(matching.length);
+  await page.locator('[data-qa-tests] button').first().click();
+  await expect(page.locator('[data-qa-selected]')).toHaveText(matching[0].title);
+  await expect(page.locator('[data-qa-selected-context]')).toContainText(`${(matching[0].durationMs / 1000).toFixed(2)}s`);
+  await page.getByRole('button', { name: 'Show all', exact: true }).click();
   await expect(page.locator('[data-qa-tests] li')).toHaveCount(data.total);
   for (const theme of ['light', 'dark']) {
     if (theme === 'dark') await page.getByRole('button', { name: 'Switch to dark theme' }).click();

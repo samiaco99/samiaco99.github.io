@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/trace.css';
 import { profile } from '../data/profile';
 interface Props { title?: string; description?: string; noindex?: boolean; }
 const { title = 'Samuele Iacono — QA Engineer · ISTQB Certified', description = 'Six years in software quality. Notes on test automation, reliable AI findings and the engineering decisions behind the tests. Based in Malta.', noindex = false } = Astro.props;
@@ -12,7 +13,7 @@ const links = [['About', '/#about'], ['Experience', '/#experience'], ['Work', '/
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6f7f9" />
+    <meta name="theme-color" content="#f7f4ed" />
     {noindex && <meta name="robots" content="noindex,follow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -23,7 +24,7 @@ const links = [['About', '/#about'], ['Experience', '/#experience'], ['Work', '/
     <meta property="og:image" content="https://samiaco99.github.io/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Samuele Iacono — QA Engineer. A curious mind. A critical eye." />
+    <meta property="og:image:alt" content="Samuele Iacono — QA Engineer. Six years in software quality, from manual testing to automation." />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
     <script is:inline>
@@ -56,12 +57,25 @@ const links = [['About', '/#about'], ['Experience', '/#experience'], ['Work', '/
       <div><a href="/#qa-lab">Quality evidence</a><span>© 2026</span></div>
     </footer>
     <script>
+      // Reading position is a navigation aid, never an execution status.
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            document.querySelectorAll('.desktop-nav a, .reading-trace a').forEach(link => {
+              if (link.getAttribute('href')?.split('#')[1] === entry.target.id) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
+          });
+        }, { rootMargin: '-15% 0px -65% 0px' });
+        document.querySelectorAll('main > section[id]').forEach(section => observer.observe(section));
+      }
       const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
       const systemTheme = matchMedia('(prefers-color-scheme: dark)');
       const update = () => {
         const dark = document.documentElement.dataset.theme === 'dark';
         toggle?.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#141923' : '#f6f7f9');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#191c22' : '#f7f4ed');
       };
       if (toggle) {
         toggle.hidden = false;

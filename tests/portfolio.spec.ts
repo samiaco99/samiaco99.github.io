@@ -33,6 +33,29 @@ test('[Navigation] keyboard skip link reaches main content', async ({ page }) =>
   expect(await page.evaluate(() => document.activeElement?.id)).toBe('main');
 });
 
+test('[Media] piano recording loads on demand and can play and seek', async ({ page }) => {
+  const videoRequests: string[] = [];
+  page.on('request', request => { if (request.url().endsWith('.mp4')) videoRequests.push(request.url()); });
+  await page.goto('/');
+  await page.getByRole('link', { name: /There’s a piano here, too/ }).click();
+  const video = page.locator('#beyond video');
+  await expect(video).toBeInViewport();
+  expect(videoRequests).toEqual([]);
+  expect(await video.evaluate((element: HTMLVideoElement) => ({ controls: element.controls, paused: element.paused, autoplay: element.autoplay, preload: element.preload }))).toEqual({ controls: true, paused: true, autoplay: false, preload: 'none' });
+  await expect(video).toHaveAttribute('playsinline', '');
+  await video.evaluate((element: HTMLVideoElement) => { element.load(); });
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.readyState)).toBeGreaterThanOrEqual(2);
+  const metadata = await video.evaluate((element: HTMLVideoElement) => ({ duration: element.duration, width: element.videoWidth, height: element.videoHeight }));
+  expect(metadata.duration).toBeGreaterThan(138);
+  expect(metadata.duration).toBeLessThan(140);
+  expect(metadata.height).toBeGreaterThan(metadata.width);
+  await video.evaluate(async (element: HTMLVideoElement) => { element.muted = true; await element.play(); });
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(.25);
+  await video.evaluate((element: HTMLVideoElement) => { element.pause(); element.currentTime = 60; });
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => !element.seeking && element.currentTime >= 60)).toBe(true);
+  expect(await video.evaluate((element: HTMLVideoElement) => element.error)).toBeNull();
+});
+
 for (const project of projects) {
   test(`[Case studies] ${project.name} has reasoning, limitations and a pinned source`, async ({ page }) => {
     await page.goto('/');

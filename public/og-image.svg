@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f6f7f9"/><rect x="70" y="60" width="64" height="70" fill="#294dca"/><text x="82" y="112" fill="#fff" font-family="Georgia,serif" font-size="50">si.</text><text x="160" y="103" fill="#1e2736" font-family="Arial,sans-serif" font-size="25">Samuele Iacono</text><line x1="70" y1="160" x2="1130" y2="160" stroke="#d6dbe4"/><text x="70" y="222" fill="#294dca" font-family="Arial,sans-serif" font-size="21" letter-spacing="3">QA ENGINEER · ISTQB CERTIFIED</text><text x="65" y="340" fill="#1e2736" font-family="Georgia,serif" font-size="85">A curious mind.</text><text x="65" y="440" fill="#294dca" font-family="Georgia,serif" font-style="italic" font-size="85">A critical eye.</text><line x1="70" y1="505" x2="1130" y2="505" stroke="#d6dbe4"/><text x="70" y="555" fill="#586273" font-family="Arial,sans-serif" font-size="21">Six years in software quality. Still asking better questions.</text><text x="1130" y="555" text-anchor="end" fill="#294dca" font-family="Arial,sans-serif" font-size="20">samiaco99.github.io</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f4ed"/>
+  <text x="70" y="90" fill="#3048c9" font-family="Arial,sans-serif" font-size="21" letter-spacing="3">QA ENGINEER · ISTQB CERTIFIED</text>
+  <text x="62" y="258" fill="#3048c9" font-family="Georgia,serif" font-size="148" letter-spacing="-6">Samuele</text>
+  <text x="62" y="410" fill="#3048c9" font-family="Georgia,serif" font-style="italic" font-size="148" letter-spacing="-6">Iacono<tspan fill="#75447d">.</tspan></text>
+  <line x1="70" y1="475" x2="1130" y2="475" stroke="#d8d6cc"/>
+  <g fill="#3048c9"><rect x="70" y="471" width="8" height="8"/><rect x="420" y="471" width="8" height="8"/><rect x="770" y="471" width="8" height="8"/><rect x="1122" y="471" width="8" height="8"/></g>
+  <text x="70" y="535" fill="#252b36" font-family="Arial,sans-serif" font-size="23">Six years in software quality.</text>
+  <text x="70" y="574" fill="#62635f" font-family="Arial,sans-serif" font-size="21">From manual testing to automation.</text>
+  <text x="1130" y="574" text-anchor="end" fill="#3048c9" font-family="Arial,sans-serif" font-size="21">samiaco99.github.io</text>
+</svg>
