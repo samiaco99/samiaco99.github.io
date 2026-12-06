@@ -50,7 +50,7 @@ The user's supplied portrait replaces the opening notebook illustration. Project
 
 The user subsequently supplied `Downloads/bach.mp4` and requested a more personal design. The introduction now uses first-person copy, a large serif name, a printed-photo treatment and a link to Beyond QA. That section includes their performance of Bach's Prelude in C major alongside their stated interests and the private status of Rogue Piano.
 
-The supplied recording is approximately 139 seconds and has portrait orientation encoded as a rotation flag. The published derivative normalizes that orientation, strips metadata, compresses the video to H.264 and retains the original AAC audio without re-encoding. Its still preview is taken from the recording at 15 seconds. The native player has controls, inline playback, a music-description caption track and `preload="none"`; it does not autoplay. No recording date or public game release is invented.
+The replacement recording is approximately 134 seconds and has portrait orientation encoded as a rotation flag. The web copy normalizes that orientation, strips embedded metadata, compresses the video to H.264 and retains the original AAC audio. Its still preview is taken from the recording at 38 seconds. Playback starts on request with native controls, inline playback and a caption describing the music.
 
 ## Trace & Evidence design review
 

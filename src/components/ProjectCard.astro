@@ -11,7 +11,7 @@ const { project, featured = false } = Astro.props;
     <p class="project-question">{project.question}</p>
     <p>{project.summary}</p>
     <ul class="tags" aria-label="Technologies">{project.tags.map(tag => <li>{tag}</li>)}</ul>
-    <a class="text-link" href={`/work/${project.slug}/`} aria-label={`Read ${project.name} case study`}>Read case study <span aria-hidden="true">+</span></a>
+    <a class="text-link" href={`/work/${project.slug}/`} aria-label={`Read ${project.name} case study`}>Read case study <span aria-hidden="true">→</span></a>
   </div>
   <ProjectVisual slug={project.slug} />
 </article>

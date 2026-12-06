@@ -1,21 +1,49 @@
 ---
 import { profile } from '../data/profile';
 ---
-<div class="qa-dashboard" data-qa-dashboard>
+<article class="qa-case" aria-labelledby="qa-case-title">
+  <div>
+    <h3 id="qa-case-title">Bach had to wait for Play.</h3>
+    <p>I wanted visitors to be able to read the portfolio without downloading the piano recording. A browser check caught WebKit on Linux requesting the video before anyone pressed Play.</p>
+    <a class="qa-case-jump" data-qa-case-jump href="#qa-webkit" hidden>Inspect the WebKit check</a>
+  </div>
+  <ol class="qa-case-steps">
+    <li><strong>The check stopped deployment</strong><p>WebKit fetched the video despite the browser’s preload hint.</p><a href={`${profile.repository}/actions/runs/47314290717`}>See the blocked CI run</a></li>
+    <li><strong>The same check passed after the fix</strong><p>The player now attaches the video source when a visitor presses Play. The check verifies that no video is requested first and that playback and seeking work afterward.</p><a href={`${profile.repository}/actions/runs/47315696516`}>See the successful CI run</a></li>
+  </ol>
+</article>
+<div class="qa-dashboard" data-qa-dashboard data-repository={profile.repository}>
   <div class="qa-topline"><div><span class="eyebrow">Portfolio quality report</span><p class="qa-status" data-qa-status role="status">No published run yet</p></div><span class="qa-source" data-qa-source>Awaiting execution evidence</span></div>
-  <p class="qa-explanation">Recorded evidence from Playwright. This page lets you inspect a completed run; it does not start tests in your browser.</p>
-  <dl class="qa-metrics"><div><dt>Test executions</dt><dd data-metric="total">—</dd></div><div><dt>Pass rate</dt><dd data-metric="passRate">—</dd></div><div><dt>Browser engines</dt><dd data-metric="browsers">—</dd></div><div><dt>Run duration</dt><dd data-metric="duration">—</dd></div></dl>
+  <p class="qa-explanation">Recorded evidence from a completed Playwright run.</p>
+  <dl class="qa-metrics"><div><dt>Distinct tests</dt><dd data-metric="tests">—</dd></div><div><dt>Browser profiles</dt><dd data-metric="profiles">—</dd></div><div><dt>Test executions</dt><dd data-metric="total">—</dd></div><div><dt>Pass rate</dt><dd data-metric="passRate">—</dd></div></dl>
   <div class="qa-details"><p><span>Last successful execution</span><strong data-qa-success>Not available</strong></p><p><span>Source commit</span><a data-qa-commit hidden></a><strong data-qa-commit-empty>Not available</strong></p><p><span>CI at publication</span><strong data-qa-ci>Not available</strong></p></div>
   <div class="qa-explorer" hidden>
-    <div class="matrix-heading"><h3>Follow an area across browsers.</h3><p>Select a cell to inspect its recorded checks.</p></div>
-    <div class="qa-matrix" data-qa-matrix tabindex="0" role="region" aria-label="Test areas by browser, scroll to explore all areas"></div>
-    <div class="qa-inspector" data-qa-inspector aria-live="polite"><span class="eyebrow">Execution detail</span><h3 data-qa-selected>Choose a test below.</h3><p data-qa-selected-context>Its outcome, browser and recorded duration will appear here.</p><p class="inspector-note">Execution time includes retry attempts. A flaky result remains flaky.</p></div>
-    <div class="qa-filter"><label for="qa-browser">Browser</label><select id="qa-browser"><option value="all">All browser projects</option></select><label for="qa-area">Area</label><select id="qa-area"><option value="all">All areas</option></select><button type="button" class="qa-reset">Show all</button><p data-qa-count aria-live="polite"></p></div>
-    <div class="qa-test-list" tabindex="0" role="region" aria-label="Recorded test results"><ul data-qa-tests></ul></div>
+    <div class="qa-filter"><label for="qa-area">Area</label><select id="qa-area"><option value="all">All areas</option></select><label for="qa-browser">Browser</label><select id="qa-browser"><option value="all">All browser profiles</option></select><button type="button" class="qa-reset">Show all</button></div>
+    <p class="qa-count" data-qa-count aria-live="polite" tabindex="-1"></p>
+    <div>
+      <div class="qa-test-list" role="region" aria-label="Recorded test results"><ul id="qa-records" data-qa-tests></ul></div>
+      <div class="qa-pagination" data-qa-pagination hidden>
+        <button type="button" data-qa-prev aria-controls="qa-records">Previous results</button>
+        <button type="button" data-qa-next aria-controls="qa-records">Next results</button>
+      </div>
+    </div>
+    <div class="qa-inspector" id="qa-webkit" data-qa-inspector tabindex="-1" aria-labelledby="qa-selected">
+      <div aria-live="polite"><h3 id="qa-selected" data-qa-selected>Choose a test.</h3><p data-qa-selected-context>Its outcome, browser and recorded duration will appear here.</p></div>
+      <div class="qa-record-links" data-qa-record-links hidden>
+        <a data-qa-record-code hidden>View test source</a>
+        <a data-qa-record-run hidden>Open CI run</a>
+        <a data-qa-record-report>Open full Playwright report</a>
+      </div>
+      <p class="inspector-note">Duration includes retry attempts.</p>
+    </div>
+    <details class="qa-matrix-disclosure">
+      <summary>Compare all areas and browsers</summary>
+      <div class="qa-matrix" data-qa-matrix tabindex="0" role="region" aria-label="Test areas by browser"></div>
+    </details>
     <p class="qa-accounting" data-qa-accounting></p>
   </div>
-  <p class="qa-message" data-qa-message>Results appear after the first published execution. No test counts or pass rates are assumed.</p>
-  <div class="qa-links"><a href={`${profile.repository}/tree/main/tests`}>Explore the test suite</a><a href={`${profile.repository}/actions/workflows/quality.yml`}>View current CI</a><a data-qa-run hidden>Open recorded CI run</a><a data-qa-report hidden>Open this run’s report</a><a href="/qa-results.json" data-qa-json hidden>Download results JSON</a></div>
+  <p class="qa-message" data-qa-message>Results appear when a CI run is published.</p>
+  <div class="qa-links"><a data-qa-suite href={`${profile.repository}/tree/main/tests`}>Explore the test suite</a><a href={`${profile.repository}/actions/workflows/quality.yml`}>View current CI</a><a data-qa-run hidden>Open recorded CI run</a><a data-qa-report hidden>Open this run’s report</a><a href="/qa-results.json" data-qa-json hidden>Download results JSON</a></div>
   <noscript><p class="qa-message">JavaScript is disabled. Read the <a href="/qa-results.json">published results JSON</a> or visit the linked GitHub Actions workflow.</p></noscript>
 </div>
 <script>

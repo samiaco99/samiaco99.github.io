@@ -18,7 +18,11 @@ export function summarize(report, provenance = {}) {
           else if (test.status === 'flaky') status = 'flaky';
           else if (test.status === 'expected' && result?.status === 'passed') status = 'passed';
           else status = 'failed';
-          tests.push({ title: spec.title, project: test.projectName, status, durationMs: (test.results ?? []).reduce((n, r) => n + (r.duration ?? 0), 0) });
+          const record = { title: spec.title, project: test.projectName, status, durationMs: (test.results ?? []).reduce((n, r) => n + (r.duration ?? 0), 0) };
+          if (typeof spec.file === 'string' && Number.isSafeInteger(spec.line) && spec.line > 0) {
+            record.location = { file: spec.file.replaceAll('\\', '/'), line: spec.line };
+          }
+          tests.push(record);
         }
       }
       walk(suite.suites ?? []);

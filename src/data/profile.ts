@@ -19,9 +19,12 @@ export const experience = [
   {
     years: '2022 — Present', role: 'QA Engineer', company: 'Chiliz', location: 'Gzira, Malta',
     intro: 'From mobile and fan-engagement products to decentralized trading and liquidity pools.',
+    examples: [
+      { title: 'Moving the suite to Playwright', detail: 'I worked on the migration from Katalon to Playwright and set shared conventions for the new TypeScript suite. The checks I build and maintain cover trading workflows, wallet integrations and financial transactions.' },
+      { title: 'Improving the checks before release', detail: 'I investigate flaky tests and work on how CI schedules and runs the suites. I’ve also worked on resource use and quality gates so test results can inform release decisions.' },
+    ],
     details: [
-      'Build and maintain Playwright and TypeScript suites for trading workflows, wallet integrations and financial transactions. Validate records across the interface, custody integrations and blockchain endpoints.',
-      'Migrate automation from Katalon to Playwright, establish shared conventions and investigate unreliable tests. Improve CI scheduling, resource use and quality gates to make release decisions better informed.',
+      'Validate financial records across the interface, custody integrations and blockchain endpoints.',
       'Review automation and feature changes, contribute acceptance criteria and mentor a junior QA engineer. Explore AI-assisted testing and MCP tooling in daily quality engineering work.',
       'Earlier work included mobile regression, onboarding and KYC, plus automation for a fan-token market-data website.',
     ],
@@ -41,13 +44,4 @@ export const expertise = [
   { title: 'Test automation', scope: 'Professional practice', description: 'Build tests that colleagues can understand, maintain and trust when they fail.', skills: ['Playwright · TypeScript · JavaScript', 'Page objects & explicit fixtures', 'Framework migration & flaky tests', 'CI/CD quality gates'] },
   { title: 'API & quality engineering', scope: 'Work + independent projects', description: 'Follow behaviour across system boundaries, from an HTTP contract to a stored transaction.', skills: ['REST APIs & Postman — professional', 'OpenAPI & contract tests — projects', 'Vitest & persistence tests — projects', 'k6 performance testing — projects'] },
   { title: 'Agentic AI', scope: 'Applied exploration', description: 'Use AI to investigate and assist. Check its findings against evidence before trusting them.', skills: ['AI-assisted testing — work', 'Claude Code, Cursor & MCP — work', 'Agent evaluation — independent project', 'Deterministic replay — independent project'] },
-];
-
-export const philosophy = [
-  ['Understand the product', 'Learn what people are trying to do and what the system promises them.'],
-  ['Identify the risks', 'Start with failures that affect money, access, trust or the ability to get things done.'],
-  ['Design meaningful tests', 'Make the expected behaviour explicit. Choose examples that challenge the rule.'],
-  ['Automate with purpose', 'Automate repeatable checks where they give useful feedback and stay maintainable.'],
-  ['Measure the evidence', 'Look beyond a green run: what executed, what was checked, and what was missed?'],
-  ['Keep improving', 'Use failures, flaky tests and review feedback to improve both the suite and the product.'],
 ];

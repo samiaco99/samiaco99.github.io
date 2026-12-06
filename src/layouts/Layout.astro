@@ -5,7 +5,7 @@ import { profile } from '../data/profile';
 interface Props { title?: string; description?: string; noindex?: boolean; }
 const { title = 'Samuele Iacono — QA Engineer · ISTQB Certified', description = 'Six years in software quality. Notes on test automation, reliable AI findings and the engineering decisions behind the tests. Based in Malta.', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const links = [['About', '/#about'], ['Experience', '/#experience'], ['Work', '/#work'], ['QA Lab', '/#qa-lab'], ['Contact', '/#contact']];
+const links = [['Work', '/#work'], ['Experience', '/#experience'], ['About', '/#about'], ['Site QA Lab', '/#qa-lab'], ['Contact', '/#contact']];
 ---
 <!doctype html>
 <html lang="en">

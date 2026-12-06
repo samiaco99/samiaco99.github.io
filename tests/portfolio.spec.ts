@@ -9,7 +9,11 @@ test('[Smoke] homepage presents the QA identity and real qualifications', async 
   expect(response?.status()).toBe(200);
   await expect(page.getByRole('heading', { name: 'Samuele Iacono.', exact: true })).toBeVisible();
   await expect(page.locator('.role-label')).toContainText('QA Engineer');
-  await expect(page.locator('.hero-facts')).toContainText('6 years');
+  await expect(page.locator('.hero-description')).toContainText('Six years');
+  const cv = page.locator('.hero-actions').getByRole('link', { name: 'Download CV' });
+  await expect(cv).toBeInViewport();
+  await expect(cv).toHaveAttribute('href', profile.cv);
+  await expect(page.locator('main > section').nth(1)).toHaveAttribute('id', 'work');
   await expect(page.locator('#certifications')).toContainText('Currently studying');
   expect(errors).toEqual([]);
 });
@@ -20,7 +24,7 @@ test('[Navigation] every section destination exists and main navigation works', 
   const nav = page.getByRole('navigation', { name: isMobile ? 'Mobile navigation' : 'Main navigation', exact: true });
   await nav.getByRole('link', { name: 'Work', exact: true }).click();
   await expect(page).toHaveURL(/#work$/);
-  await expect(page.getByRole('heading', { name: 'Questions turned into projects.' })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'Selected work' })).toBeInViewport();
   const missing = await page.locator('a[href^="#"], a[href^="/#"]').evaluateAll(links => links.map(link => new URL((link as HTMLAnchorElement).href).hash.slice(1)).filter(id => !document.getElementById(id)));
   expect(missing).toEqual([]);
 });
@@ -52,8 +56,7 @@ test('[Media] piano recording loads on demand and can play and seek', async ({ p
   await expect(video).toHaveAttribute('controls', '');
   await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.readyState)).toBeGreaterThanOrEqual(2);
   const metadata = await video.evaluate((element: HTMLVideoElement) => ({ duration: element.duration, width: element.videoWidth, height: element.videoHeight }));
-  expect(metadata.duration).toBeGreaterThan(138);
-  expect(metadata.duration).toBeLessThan(140);
+  expect(metadata.duration).toBeCloseTo(133.89, 0);
   expect(metadata.height).toBeGreaterThan(metadata.width);
   await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(.25);
   await video.evaluate((element: HTMLVideoElement) => { element.pause(); element.currentTime = 60; });

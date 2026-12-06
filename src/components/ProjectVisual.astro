@@ -7,15 +7,15 @@ const { slug } = Astro.props;
     <figcaption><span>01 / Differential replay</span><span>EXAM v0.2</span></figcaption>
     <div class="replay-start">One reported finding</div>
     <div class="replay-branches"><div><span class="branch-label">Replay A</span><strong>Clean build</strong><span>Expected behaviour</span></div><div><span class="branch-label">Replay B</span><strong>Faulty build</strong><span>Seeded defect</span></div></div>
-    <div class="replay-join"><span>Compare the behaviour</span><strong>Evidence, not plausibility.</strong></div>
+    <div class="replay-join"><span>Compare the behaviour</span><strong>Does the finding reproduce?</strong></div>
     <div class="visual-score"><div><strong>15/20</strong><span>defects found</span></div><div><strong>15/15</strong><span>findings valid</span></div></div>
-    <p class="visual-note">One Sonnet run · 24 Nov 2026.<br />A small sample, not a model ranking.</p>
+    <p class="visual-note">One Sonnet run · 24 Nov 2026.</p>
   </>}
   {slug === 'playwright-architecture' && <>
     <figcaption><span>02 / Visible preconditions</span><span>Architecture</span></figcaption>
     <div class="architecture-stack"><div><span>01</span><strong>Test intent</strong><small>What should happen?</small></div><div><span>02</span><strong>Explicit fixtures</strong><small>What must already be true?</small></div><div><span>03</span><strong>Typed page objects</strong><small>How do we interact?</small></div></div>
     <div class="engine-labels"><span>Chromium</span><span>Firefox</span><span>WebKit</span></div>
-    <p class="visual-note">Three engines configured for regression.<br />Configuration is not execution evidence.</p>
+    <p class="visual-note">Three engines configured for regression.</p>
   </>}
   {slug === 'contract-driven-api' && <>
     <figcaption><span>03 / One source of truth</span><span>API boundary</span></figcaption>
@@ -34,6 +34,6 @@ const { slug } = Astro.props;
   {slug === 'api-automation' && <>
     <figcaption><span>05 / Beyond the status code</span><span>Assertions</span></figcaption>
     <div class="assertion-layers"><div><span>01</span><strong>Status</strong><p>Did the request succeed?</p></div><div><span>02</span><strong>Shape</strong><p>Does the response fit the contract?</p></div><div><span>03</span><strong>Meaning</strong><p>Do the values make sense together?</p></div></div>
-    <p class="visual-note">DummyJSON simulates CRUD responses.<br />These checks do not prove persistence.</p>
+    <p class="visual-note">DummyJSON simulates write responses.</p>
   </>}
 </figure>
